@@ -14,35 +14,22 @@ import lombok.Data;
 @TableName(value ="users")
 @Data
 public class Users implements Serializable {
-    /**
-     * 
-     */
+
     @TableId(type = IdType.AUTO)
     private Integer id;
 
-    /**
-     * 
-     */
+
     private String username;
 
-    /**
-     * 
-     */
+
     private String password;
 
-    /**
-     * 
-     */
+
     private String email;
 
-    /**
-     * 
-     */
     private String nickname;
 
-    /**
-     * 
-     */
+
     private Integer type;
 
     @TableField(exist = false)

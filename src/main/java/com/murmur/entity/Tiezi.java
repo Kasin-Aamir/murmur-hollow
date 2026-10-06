@@ -16,30 +16,16 @@ import lombok.Data;
 @TableName(value = "tiezi")
 @Data
 public class Tiezi implements Serializable {
-    /**
-     *
-     */
+
     @TableId(type = IdType.AUTO)
     private Integer id;
 
-    /**
-     *
-     */
     private String title;
 
-    /**
-     *
-     */
     private String content;
 
-    /**
-     *
-     */
     private String publishtime;
 
-    /**
-     *
-     */
     private Integer userid;
 
     @TableField(exist = false)

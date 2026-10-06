@@ -49,19 +49,6 @@ public class UsersController {
         return Result.success("成功", usersService.list());
     }
 
-    // 👇 新增的接口：获取在线用户ID列表
-    @RequestMapping("/onlineUsers")
-    public Result getOnlineUsers() {
-        // 调用刚才在 ChatHandler 里写的方法，拿到Set集合
-        Set<String> onlineIds = ChatHandler.getOnlineUsers();
-
-        // 转成 List 方便返回给前端
-        List<String> resultList = new ArrayList<>(onlineIds);
-
-        // 用你项目里现成的 Result 类包装一下返回
-        return Result.success("查询成功", resultList);
-    }
-
 
     @RequestMapping("/register")
     public Result register(@RequestBody Users users) {
