@@ -1,5 +1,6 @@
 package com.murmur.chat;
 
+import cn.dev33.satoken.stp.StpUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.murmur.entity.Message;
 import com.murmur.ai.AiService;
@@ -19,8 +20,6 @@ public class ChatController {
 
     @Autowired
     private MessageService messageService;
-    @Autowired
-    private AiService aiService;
 
     // 👇 新增的接口：获取在线用户ID列表
     @RequestMapping("/onlineUsers")
@@ -38,7 +37,11 @@ public class ChatController {
     // 🚀 改成 POST 请求，用 @RequestBody 接收 JSON
     @RequestMapping("/message/history")
     public Result getHistory(@RequestBody ChatHistoryBean historyBean) {
-        Long fromUserId = historyBean.getFromUserId();
+
+//        Long fromUserId = historyBean.getFromUserId();
+        // 🚀 强制用当前登录用户的ID，忽略前端传的 fromUserId
+        Long fromUserId = StpUtil.getLoginIdAsLong();
+
         Long toUserId = historyBean.getToUserId();
 
         LambdaQueryWrapper<Message> wrapper = new LambdaQueryWrapper<>();
@@ -49,9 +52,6 @@ public class ChatController {
         List<Message> messages = messageService.list(wrapper);
         return Result.success("查询成功", messages);
     }
-
-
-
 
 
 }

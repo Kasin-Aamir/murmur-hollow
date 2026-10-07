@@ -18,8 +18,24 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users>
         implements UsersService {
 
     @Override
-    public Result login(Users users) {
+    public Users login(Users users) {
+
+        if (users == null) {
+            return null;
+        }
+
         LambdaQueryWrapper<Users> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Users::getUsername, users.getUsername());
+
+        Users user = this.getOne(wrapper);
+
+        // 用户存在，且密码一致 → 返回用户对象
+        if (user != null && user.getPassword().equals(users.getPassword())) {
+            return user;
+        }
+        return null;
+
+        /*LambdaQueryWrapper<Users> wrapper = new LambdaQueryWrapper<>();
         if (users != null) {
             wrapper.eq(Users::getUsername, users.getUsername());
             Users user = this.baseMapper.selectOne(wrapper);
@@ -31,7 +47,7 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users>
                 }
             }
         }
-        return Result.error("登录失败");
+        return Result.error("登录失败");*/
     }
 }
 

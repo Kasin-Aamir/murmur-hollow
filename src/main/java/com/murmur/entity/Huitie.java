@@ -8,13 +8,17 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.util.Date;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * @TableName huitie
  */
 @TableName(value = "huitie")
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Huitie implements Serializable {
     /**
      *

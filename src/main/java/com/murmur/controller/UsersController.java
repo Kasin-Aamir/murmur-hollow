@@ -1,5 +1,6 @@
 package com.murmur.controller;
 
+import cn.dev33.satoken.stp.StpUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.github.pagehelper.PageInfo;
 import com.murmur.chat.ChatHandler;
@@ -15,9 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 @RestController
 @CrossOrigin
@@ -28,8 +27,30 @@ public class UsersController {
     private UserinfoService userinfoService;
 
     @RequestMapping("/login")
-    public Result login(@RequestBody Users users) {
-        return usersService.login(users);
+    public Result login(@RequestBody Users user) {
+
+        Users u = usersService.login(user);
+        if (u == null) {
+            return Result.error("用户名或密码错误");
+        }
+
+        // 3. 🚀 登录成功：Sa-Token 签发 token
+        StpUtil.login(u.getId());
+
+        // 4. 组装返回数据
+        Map<String, Object> data = new HashMap<>();
+        data.put("token", StpUtil.getTokenValue());
+        data.put("user", u);
+
+        return Result.success("登录成功", data);
+
+//        if (users != null) {
+//            return usersService.login(users);
+//        } else {
+//            return Result.error("登录失败");
+//        }
+
+
     }
 
     @RequestMapping("/userInfo")

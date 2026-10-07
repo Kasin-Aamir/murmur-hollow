@@ -8,13 +8,17 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.util.Date;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * @TableName message
  */
 @TableName(value = "message")
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Message implements Serializable {
     @TableId(type = IdType.AUTO) // 声明这是主键，且是数据库自增（AUTO）
     private Long id;
