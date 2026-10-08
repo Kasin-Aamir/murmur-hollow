@@ -5,6 +5,8 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.murmur.ai.AiService;
 import com.murmur.entity.Message;
 import com.murmur.service.MessageService;
+import com.murmur.util.SensitiveWordUtil;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
@@ -16,6 +18,7 @@ import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.*;
 
+@Slf4j
 @Component
 public class ChatHandler extends TextWebSocketHandler {
 
@@ -23,6 +26,10 @@ public class ChatHandler extends TextWebSocketHandler {
     private MessageService messageService;
     @Autowired
     private AiService aiService;
+
+    // 🚀 消息分片调度器，专门负责延迟推送多段消息
+    private static final ScheduledExecutorService chunkScheduler =
+            Executors.newScheduledThreadPool(4);
 
     // 🚀 主动问候调度器
     private static final ScheduledExecutorService proactiveScheduler =
@@ -40,7 +47,7 @@ public class ChatHandler extends TextWebSocketHandler {
         return new HashSet<>(users.keySet());
     }
 
-    // 👇 新增：一个专门用来广播“谁上线/下线”的方法
+    // 👇 一个专门用来广播"谁上线/下线"的方法
     private void broadcastStatus(String userId, boolean isOnline) {
         String message = "__STATUS__:" + userId + ":" + isOnline;
         TextMessage textMessage = new TextMessage(message);
@@ -50,7 +57,8 @@ public class ChatHandler extends TextWebSocketHandler {
                 try {
                     session.sendMessage(textMessage);
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    // 🚀 广播失败不致命，打 warn 就够
+                    log.warn("广播在线状态失败: {}", e.getClass().getSimpleName());
                 }
             }
         }
@@ -76,11 +84,12 @@ public class ChatHandler extends TextWebSocketHandler {
                 String userId = loginId.toString();
                 session.getAttributes().put("userId", userId);
                 users.put(userId, session);
-                System.out.println(userId + " 上线了");
+                log.info("用户上线: userId={}", userId);
                 broadcastStatus(userId, true);
 
             } catch (Exception e) {
-                System.err.println("解析 token 失败：" + e.getMessage());
+                // 🚀 只打异常类型，不打 message（可能带 token）
+                log.warn("解析 token 失败: {}", e.getClass().getSimpleName());
                 session.close();
             }
         } else {
@@ -102,6 +111,13 @@ public class ChatHandler extends TextWebSocketHandler {
                 session.sendMessage(new TextMessage("消息太长啦，简短一点聊～"));
                 return;
             }
+
+            // 🚀 敏感词过滤
+            if (SensitiveWordUtil.contains(content)) {
+                session.sendMessage(new TextMessage("消息里有敏感词，换个说法吧～"));
+                return;
+            }
+
 
             String fromUser = (String) session.getAttributes().get("userId"); // 发件人ID
 
@@ -143,11 +159,30 @@ public class ChatHandler extends TextWebSocketHandler {
                 // 1.4 调 AI 拿回复
                 String aiReply = aiService.chat(historyMessages);
 
-                // 1.5 把 AI 的回复也存库
-                saveMessage("-1", fromUser, aiReply);
+                // 🚀 1.5 按 ||| 拆分 AI 回复，分条延迟推送
+                String[] chunks = aiReply.split("\\|\\|\\|");
+                for (int i = 0; i < chunks.length; i++) {
+                    final String chunk = chunks[i].trim();
+                    if (chunk.isEmpty()) {
+                        continue;
+                    }
 
-                // 1.6 推送给用户
-                session.sendMessage(new TextMessage("-1：" + aiReply));
+                    final int delay = i * 800; // 每条间隔 800ms，像真人打字
+
+                    chunkScheduler.schedule(() -> {
+                        try {
+                            WebSocketSession s = users.get(fromUser);
+                            if (s != null && s.isOpen()) {
+                                s.sendMessage(new TextMessage("-1：" + chunk));
+                            }
+                        } catch (Exception e) {
+                            log.warn("推送 AI 分片失败: {}", e.getClass().getSimpleName());
+                        }
+                    }, delay, TimeUnit.MILLISECONDS);
+
+                    // 每条独立存库，刷新后也是分条显示
+                    saveMessage("-1", fromUser, chunk);
+                }
 
                 // 🚀 1.7 用户发消息，重置主动问候计时
                 resetProactiveTimer(fromUser);
@@ -165,9 +200,6 @@ public class ChatHandler extends TextWebSocketHandler {
             } else {
                 session.sendMessage(new TextMessage("对方不在线"));
             }
-
-//            // 🚀 用户发消息给真人，也重置主动问候计时（用户在场就不打扰）
-//            resetProactiveTimer(fromUser);
         }
     }
 
@@ -177,7 +209,7 @@ public class ChatHandler extends TextWebSocketHandler {
         if (userId != null) {
             users.remove(userId);
             lastMsgTime.remove(userId);
-            System.out.println(userId + " 下线了");
+            log.info("用户下线: userId={}", userId);
 
             // 🚀 清理主动问候定时器，防止给已下线的人发消息扣 Token
             ScheduledFuture<?> task = proactiveTasks.remove(userId);
@@ -199,9 +231,10 @@ public class ChatHandler extends TextWebSocketHandler {
             msg.setToUserId(Long.valueOf(toUser));
             msg.setContent(content);
             messageService.save(msg);
-            System.out.println("消息已持久化到 MySQL！");
+            // 🚀 成功不打日志（避免日志爆炸，也保护隐私）
         } catch (Exception e) {
-            System.err.println("存库失败：" + e.getMessage());
+            // 🚀 数据库异常打完整堆栈，方便排查（不含敏感数据）
+            log.error("消息存库失败: fromUser={}, toUser={}", fromUser, toUser, e);
         }
     }
 
@@ -213,20 +246,34 @@ public class ChatHandler extends TextWebSocketHandler {
         if (old != null) {
             old.cancel(false);
         }
-        scheduleProactive(userId, 3, 1);
+        // 🚀 第一轮：3-5 分钟随机（180~300 秒）
+//        180 + new Random().nextInt(121); // 3-5 分钟
+        int randomSeconds = 90;
+        scheduleProactive(userId, randomSeconds, 1);
     }
 
     /**
      * 安排主动问候（round=1: 3分钟后；round=2: 再5分钟后）
      */
-    private void scheduleProactive(String userId, int minutes, int round) {
+    private void scheduleProactive(String userId, int seconds, int round) {
         ScheduledFuture<?> task = proactiveScheduler.schedule(() -> {
             try {
-                // 🚀 发送前检查会话是否还在
+                // 🚀 检查用户当前是否在线
                 WebSocketSession s = users.get(userId);
-                if (s == null || !s.isOpen()) {
+                boolean isOnline = (s != null && s.isOpen());
+
+                // 🚀 第二轮：用户还离线 → 直接停，不再堆积
+                if (round == 2 && !isOnline) {
                     proactiveTasks.remove(userId);
-                    return; // 用户已离线，静默退出，不发不扣费
+                    log.info("主动问候第二轮取消: userId={} 仍离线", userId);
+                    return;
+                }
+
+                // 🚀 用户刚刚发过消息（10秒内）→ 跳过这次问候
+                Long last = lastMsgTime.get(userId);
+                if (isOnline && last != null && System.currentTimeMillis() - last < 10000) {
+                    proactiveTasks.remove(userId);
+                    return;
                 }
 
                 // 🚀 查最近 5 条和 AI 的聊天记录，作为上下文
@@ -239,7 +286,6 @@ public class ChatHandler extends TextWebSocketHandler {
                 List<Message> history = messageService.list(wrapper);
                 Collections.reverse(history);
 
-                // 转成 AI 需要的格式
                 List<Map<String, String>> historyMessages = new ArrayList<>();
                 for (Message m : history) {
                     Map<String, String> map = new HashMap<>();
@@ -248,30 +294,48 @@ public class ChatHandler extends TextWebSocketHandler {
                     historyMessages.add(map);
                 }
 
-                // 🚀 调 AI 生成主动问候
-                String greeting = aiService.proactiveGreeting(historyMessages);
+                // 🚀 调 AI 生成问候
+                String greeting = aiService.proactiveGreeting(historyMessages, round);
                 if (greeting == null || greeting.trim().isEmpty()) {
                     proactiveTasks.remove(userId);
                     return;
                 }
 
-                // 存库（历史记录完整）
-                saveMessage("-1", userId, greeting);
+                // 🚀 按 ||| 拆分，逐条存库 + 推送
+                String[] chunks = greeting.split("\\|\\|\\|");
+                for (int i = 0; i < chunks.length; i++) {
+                    final String chunk = chunks[i].trim();
+                    if (chunk.isEmpty()) {
+                        continue;
+                    }
 
-                // 推送
-                s.sendMessage(new TextMessage("-1：" + greeting));
+                    // 存库：不管在不在线，都存（下次上线能看到）
+                    saveMessage("-1", userId, chunk);
 
-                // 第一轮 → 继续第二轮；第二轮 → 结束
-                if (round == 1) {
-                    scheduleProactive(userId, 5, 2);
-                } else {
-                    proactiveTasks.remove(userId);
+                    // 推送：只有在线才推
+                    if (isOnline) {
+                        final int delay = i * 800;
+                        chunkScheduler.schedule(() -> {
+                            try {
+                                WebSocketSession ss = users.get(userId);
+                                if (ss != null && ss.isOpen()) {
+                                    ss.sendMessage(new TextMessage("-1：" + chunk));
+                                }
+                            } catch (Exception e) {
+                                log.warn("推送主动问候失败: {}", e.getClass().getSimpleName());
+                            }
+                        }, delay, TimeUnit.MILLISECONDS);
+                    }
                 }
+
+                // 🚀 只发一次，不再安排第二轮
+                proactiveTasks.remove(userId);
+
             } catch (Exception e) {
-                System.err.println("主动问候失败：" + e.getMessage());
+                log.warn("主动问候失败: {}", e.getClass().getSimpleName());
                 proactiveTasks.remove(userId);
             }
-        }, minutes, TimeUnit.MINUTES);
+        }, seconds, TimeUnit.SECONDS);
 
         proactiveTasks.put(userId, task);
     }

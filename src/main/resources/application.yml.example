@@ -6,6 +6,10 @@ spring:
     username: 654321
     password: 654321
     driver-class-name: com.mysql.cj.jdbc.Driver
+  redis:
+    host: localhost
+    port: 6379
+      # password: 你的密码（没设就删掉这行）
 # 配置mybatisplus
 mybatis-plus:
   configuration:
