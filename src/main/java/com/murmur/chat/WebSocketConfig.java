@@ -20,6 +20,6 @@ public class WebSocketConfig implements WebSocketConfigurer {
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
         // 允许跨域，前端连这个地址 ws://localhost:8080/chat?userId=A
         registry.addHandler(chatHandler, "/chat")
-                .setAllowedOrigins("*");
+                .setAllowedOriginPatterns("*");   // 🚀 * → allowedOriginPatterns
     }
 }

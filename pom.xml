@@ -66,6 +66,19 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis</artifactId>
         </dependency>
+        <!-- 🚀 只引 spring-security-crypto 这一个包 -->
+        <!-- 不会自动配置整个 Spring Security，不影响现有代码 -->
+        <!-- 提供 BCryptPasswordEncoder 用于密码加密 -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-crypto</artifactId>
+        </dependency>
+
+        <!-- 邮件发送（邮箱验证码登录用） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
     </dependencies>
     <dependencyManagement>
         <dependencies>
@@ -97,7 +110,7 @@
                 <version>${spring-boot.version}</version>
                 <configuration>
                     <mainClass>com.murmur.SpringBootBbsApplication</mainClass>
-                    <skip>true</skip>
+<!--                    <skip>true</skip>-->
                 </configuration>
                 <executions>
                     <execution>

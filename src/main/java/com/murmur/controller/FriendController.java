@@ -18,7 +18,6 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/friend")
-@CrossOrigin
 public class FriendController {
     @Autowired
     private FriendService friendService;
