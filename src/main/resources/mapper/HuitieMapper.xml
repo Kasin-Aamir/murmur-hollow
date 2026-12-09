@@ -17,8 +17,8 @@
 
     <select id="queryHuiTie" resultMap="BaseResultMap" parameterType="integer">
         select *
-        from bbs.huitie ht
-                 join bbs.tiezi tz on ht.tieziid = tz.id
+        from huitie ht
+                 join tiezi tz on ht.tieziid = tz.id
         where tz.id = #{id};
     </select>
 </mapper>

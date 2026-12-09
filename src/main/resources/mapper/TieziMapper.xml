@@ -17,15 +17,15 @@
 
     <select id="findAll" resultMap="BaseResultMap">
         select tz.*, u.username, u.id uid
-        from bbs.tiezi tz
-                 join bbs.users u on tz.userid = u.id
+        from tiezi tz
+                 join users u on tz.userid = u.id
             ${ew.customSqlSegment}
     </select>
 
     <select id="queryTieZi" resultMap="BaseResultMap" parameterType="integer">
         select *
-        from bbs.tiezi tz
-                 join bbs.users u on u.id = tz.userid
+        from tiezi tz
+                 join users u on u.id = tz.userid
         where tz.id = #{id};
     </select>
 
