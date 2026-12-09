@@ -26,7 +26,7 @@ public class SaTokenConfigure implements WebMvcConfigurer {
                     if ("/login".equals(path) || "/register".equals(path)
                             || "/error".equals(path) || "/mail/test".equals(path)
                             || "/auth/email/send".equals(path) || "/auth/email/login".equals(path)
-                            || "/test".equals(path)) {
+                            || "/test".equals(path) || "/rag/status".equals(path)) {
                         return;
                     }
 

@@ -1,46 +1,20 @@
-server:
-  port: 8081
-
+# ==========================================
+# 本机开发环境
+# ==========================================
 spring:
   datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/bbs?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
   redis:
     host: localhost
     port: 6379
-
-mybatis-plus:
-  configuration:
-    map-underscore-to-camel-case: true
-    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
-  global-config:
-    db-config:
-      id-type: auto
-      logic-delete-field: delFlag
-      logic-delete-value: 1
-      logic-not-delete-value: 0
-
-pagehelper:
-  helperDialect: mysql
-  reasonable: true
-  supportMethodsArguments: true
-  pageSizeZero: false
-
-ai:
-  api-key: ${ZHIPU_API_KEY:}
-  base-url: ${ZHIPU_BASE_URL:}
-  model: ${ZHIPU_MODEL:}
-
-sa-token:
-  token-name: satoken
-  timeout: 604800
-  active-timeout: -1
-  is-concurrent: true
-  is-share: false
-  token-style: uuid
-  is-log: true
-
+# 开发环境：日志输出到控制台，不写文件
 logging:
-  level:
-    root: info
-    com.murmur: info
-    com.murmur.mapper: warn
+  file:
+    name: ./dev-app.log
+
+# LangChain RAG 服务配置
+rag:
+  base-url: http://localhost:8100
+  enabled: true

@@ -57,6 +57,9 @@ public class AiService {
     @Autowired
     private MemoryService memoryService;
 
+    @Autowired
+    private RagService ragService;
+
     private final RestTemplate restTemplate;
 
     public AiService() {
@@ -93,13 +96,21 @@ public class AiService {
             }
         }
 
+        // RAG 检索：查相似树洞帖子，增强共情回复
+        String ragContext = "";
+        try {
+            ragContext = ragService.retrieve(lastUserMsg, userId);
+        } catch (Exception e) {
+            log.warn("RAG 检索失败: {}", e.getMessage());
+        }
+
         // 路由：选模型 + 判断是否需要危机规则
         boolean needCrisis = containsCrisisWord(lastUserMsg);
         String modelName = pickModel(lastUserMsg, needCrisis);
 
         // 拼 System Prompt + 历史消息
         List<Map<String, String>> messages = new ArrayList<>();
-        messages.add(buildSystemMsg(memoryPrompt, needCrisis));
+        messages.add(buildSystemMsg(memoryPrompt, ragContext, needCrisis));
         messages.addAll(historyMessages);
 
         String reply = callAi(messages, modelName, "抱歉，我现在有点累，稍后再聊好吗？");
@@ -293,7 +304,7 @@ public class AiService {
     // ============================================================
     // 私有：构造 System Prompt（瘦身版）
     // ============================================================
-    private Map<String, String> buildSystemMsg(String memoryPrompt, boolean needCrisis) {
+    private Map<String, String> buildSystemMsg(String memoryPrompt, String ragContext, boolean needCrisis) {
         Map<String, String> systemMsg = new HashMap<>();
         systemMsg.put("role", "system");
 
@@ -331,6 +342,13 @@ public class AiService {
         // ⑤ 动态记忆
         if (memoryPrompt != null && !memoryPrompt.isEmpty()) {
             sb.append("【记忆】\n").append(memoryPrompt).append("\n");
+        }
+
+        // ⑤.5 RAG 参考资料（来自 LangChain 检索的心理健康知识）
+        if (ragContext != null && !ragContext.isEmpty()) {
+            sb.append("【参考·心理健康知识】\n").append(ragContext).append("\n");
+            sb.append("如果以下知识和用户当前倾诉相关，可以自然地引用建议，");
+            sb.append("让用户感到有专业依据的支持。不要生硬引用，不要复述。\n");
         }
 
         // ⑥ 危机规则（按需加，平时不加省 Token）

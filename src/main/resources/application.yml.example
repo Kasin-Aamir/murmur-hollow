@@ -36,6 +36,12 @@ ai:
   api-key: ???
   base-url: https://api.example.com/api/paas/v4
   model: glm-5.3-flashx
+  model-strong: glm-5.3
+
+# LangChain RAG 服务配置
+rag:
+  base-url: http://localhost:8100
+  enabled: true
 
  sa-token:
    # token 名称（同时也是前端请求头里的 key）
