@@ -11,6 +11,7 @@ import com.murmur.util.RedisLimitUtil;
 import com.murmur.util.Result;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -46,6 +47,10 @@ public class AuthController {
 
     @Autowired
     private InviteCodeService inviteCodeService;
+
+    /** 邀请码开关：false = 已下线（开放注册） */
+    @Value("${register.invite-required:false}")
+    private boolean inviteRequired;
 
     /**
      * 发送邮箱验证码
@@ -137,13 +142,15 @@ public class AuthController {
         boolean isNewUser = false;
 
         if (user == null) {
-            // 新用户：必须带邀请码
+            // 新用户：邀请码开关打开时必须带邀请码（默认已下线，开放注册）
             String inviteCode = req.get("inviteCode");
-            if (inviteCode == null || inviteCode.trim().isEmpty()) {
-                return Result.error("新用户注册需要邀请码");
-            }
-            if (!inviteCodeService.isAvailable(inviteCode)) {
-                return Result.error("邀请码无效或已被使用");
+            if (inviteRequired) {
+                if (inviteCode == null || inviteCode.trim().isEmpty()) {
+                    return Result.error("新用户注册需要邀请码");
+                }
+                if (!inviteCodeService.isAvailable(inviteCode)) {
+                    return Result.error("邀请码无效或已被使用");
+                }
             }
 
             // 不存在 → 自动注册
@@ -157,8 +164,10 @@ public class AuthController {
             user.setDeleted(0);
             usersService.save(user);
 
-            // 标记邀请码已用
-            inviteCodeService.markUsed(inviteCode, user.getId().longValue());
+            // 标记邀请码已用（邀请码下线时跳过）
+            if (inviteRequired) {
+                inviteCodeService.markUsed(inviteCode, user.getId().longValue());
+            }
 
             isNewUser = true;
             log.info("新用户自动注册: {}", email);

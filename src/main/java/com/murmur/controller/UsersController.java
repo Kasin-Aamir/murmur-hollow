@@ -12,6 +12,7 @@ import com.murmur.util.PasswordUtil;
 import com.murmur.util.Result;
 import lombok.extern.slf4j.Slf4j;   // 🚀 新增
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 import com.murmur.util.IpUtil;
 import com.murmur.util.RedisLimitUtil;
@@ -36,6 +37,10 @@ public class UsersController {
 
     @Autowired
     private InviteCodeService inviteCodeService;
+
+    /** 邀请码开关：false = 已下线（开放注册）；改配置即可恢复，无需改代码 */
+    @Value("${register.invite-required:false}")
+    private boolean inviteRequired;
 
     private static final java.util.Random RANDOM = new java.util.Random();
 
@@ -110,13 +115,15 @@ public class UsersController {
             return Result.error("今日注册次数已达上限，请明天再试");
         }
 
-        // 🚀 邀请码校验
-        String inviteCode = users.getInviteCode();
-        if (inviteCode == null || inviteCode.trim().isEmpty()) {
-            return Result.error("请输入邀请码");
-        }
-        if (!inviteCodeService.isAvailable(inviteCode)) {
-            return Result.error("邀请码无效或已被使用");
+        // 🚀 邀请码校验（register.invite-required=false 时整段跳过）
+        if (inviteRequired) {
+            String inviteCode = users.getInviteCode();
+            if (inviteCode == null || inviteCode.trim().isEmpty()) {
+                return Result.error("请输入邀请码");
+            }
+            if (!inviteCodeService.isAvailable(inviteCode)) {
+                return Result.error("邀请码无效或已被使用");
+            }
         }
 
         // 用户名校验：只允许字母、数字、下划线，4-20 位
@@ -143,8 +150,10 @@ public class UsersController {
             return Result.error("注册失败");
         }
 
-        // 🚀 注册成功后，标记邀请码已用
-        inviteCodeService.markUsed(inviteCode, users.getId().longValue());
+        // 🚀 注册成功后，标记邀请码已用（邀请码下线时跳过）
+        if (inviteRequired) {
+            inviteCodeService.markUsed(users.getInviteCode(), users.getId().longValue());
+        }
 
         return Result.success("注册成功");
     }
