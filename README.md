@@ -6,8 +6,8 @@ AI 树洞 —— 一个温柔倾听的匿名倾诉社区。
 
 ## 技术栈
 
-- **后端**: Spring Boot 2.7 + MyBatis-Plus + MySQL + Redis + Sa-Token
-- **AI**: OpenAI 兼容接口（支持智谱 / DeepSeek / 自定义中转）
+- **后端**: Spring Boot 3.2 + MyBatis-Plus + MySQL + Redis + Sa-Token
+- **AI**: OpenAI 兼容接口（支持 DeepSeek / 通义千问 / 自定义中转）
 - **WebSocket**: 实时聊天（单聊 + AI 对话）
 - **RAG**: 可选，接外部 RAG 服务增强心理健康知识检索
 
@@ -25,7 +25,7 @@ AI 树洞 —— 一个温柔倾听的匿名倾诉社区。
 
 ### 前置条件
 
-- JDK 8+
+- JDK 17+
 - MySQL 8+
 - Redis
 
@@ -59,9 +59,9 @@ ai:
 export DB_URL="jdbc:mysql://localhost:3306/murmur"
 export DB_USER="your_user"
 export DB_PASSWORD="your_password"
-export ZHIPU_API_KEY="your-api-key"
-export ZHIPU_BASE_URL="https://your-ai-endpoint/v1"
-export ZHIPU_MODEL="your-model-name"
+export AI_API_KEY="your-api-key"
+export AI_BASE_URL="https://your-ai-endpoint/v1"
+export AI_MODEL="your-model-name"
 ```
 
 ### 3. 启动
@@ -87,6 +87,7 @@ npm run dev
 ```
 murmur/
 ├── sql/schema.sql          # 建表脚本
+├── rag/                    # RAG 服务（Python LangChain）
 ├── src/main/java/com/murmur/
 │   ├── ai/                 # AI 服务（RAG、记忆、调用）
 │   ├── chat/               # WebSocket 聊天

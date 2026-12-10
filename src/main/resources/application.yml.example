@@ -29,14 +29,14 @@ pagehelper:
 
 ai:
   api-key: ???
-  base-url: https://api.example.com/api/paas/v4
-  model: glm-5.3-flashx
-  model-strong: glm-5.3
+  base-url: https://your-ai-endpoint/v1
+  model: your-model-name
+  model-strong: your-model-name-strong
 
 admin:
   user-id: 1
 
-# LangChain RAG 服务配置
+# RAG 服务配置
 rag:
   base-url: http://localhost:8100
   enabled: true
