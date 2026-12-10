@@ -9,11 +9,75 @@ spring:
     username: ${DB_USER:murmur}
     password: ${DB_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
-  redis:
-    host: ${REDIS_HOST:127.0.0.1}
-    port: ${REDIS_PORT:6379}
-    password: ${REDIS_PASSWORD:}
+  # Spring Boot 3 起 Redis 配置在 spring.data.redis 下
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  mail:
+    host: ${MAIL_HOST:smtp.qq.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: delFlag
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+pagehelper:
+  helperDialect: mysql
+  reasonable: true
+  supportMethodsArguments: true
+  pageSizeZero: false
+
+# AI 接口配置（OpenAI 兼容）
+ai:
+  api-key: ${AI_API_KEY:}
+  base-url: ${AI_BASE_URL:}
+  model: ${AI_MODEL:}
+  model-strong: ${AI_MODEL_STRONG:}
+
+sa-token:
+  token-name: satoken
+  timeout: 604800
+  active-timeout: -1
+  is-concurrent: true
+  is-share: false
+  token-style: uuid
+  is-log: true
 
 logging:
+  level:
+    root: info
+    com.murmur: info
+    com.murmur.mapper: warn
   file:
     name: ${LOG_FILE:/var/log/murmur/app.log}
+
+cors:
+  allowed-origin-patterns: "*"
+
+# 邀请码开关：false = 开放注册；改回 true 即恢复
+register:
+  invite-required: ${INVITE_REQUIRED:false}
+
+# RAG 服务配置
+rag:
+  base-url: ${RAG_BASE_URL:http://localhost:8100}
+  enabled: ${RAG_ENABLED:false}
