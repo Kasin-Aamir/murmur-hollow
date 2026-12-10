@@ -28,7 +28,7 @@ pagehelper:
   pageSizeZero: false
 
 ai:
-  api-key: ???
+  api-key: ${AI_API_KEY:}
   base-url: https://your-ai-endpoint/v1
   model: your-model-name
   model-strong: your-model-name-strong

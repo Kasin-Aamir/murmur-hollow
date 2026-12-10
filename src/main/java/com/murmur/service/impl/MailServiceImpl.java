@@ -110,7 +110,7 @@ public class MailServiceImpl implements MailService {
     }
 
     /**
-     * 邮箱打码：user@example.com → 224***@qq.com
+     * 邮箱打码：user@example.com → use***@example.com
      */
     private String maskEmail(String email) {
         if (email == null || email.isEmpty()) {
