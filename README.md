@@ -167,6 +167,8 @@ python main.py          # 端口 8100
 
 ## 部署指南
 
+> 完整生产部署流程见 [`deploy/部署手册.md`](./deploy/部署手册.md)，本文为简要版。
+
 ### 生产环境要求
 
 - 服务器：1 核 1G+（推荐 2 核 2G）
@@ -242,6 +244,7 @@ nohup python main.py > rag.log 2>&1 &
 murmur/
 ├── Dockerfile                  # 后端 Docker 镜像
 ├── docker-compose.yml          # 一键编排
+├── deploy/部署手册.md           # 生产部署手册
 ├── sql/schema.sql              # 建表脚本
 ├── rag/                        # RAG 服务（Python LangChain）
 │   ├── Dockerfile
