@@ -6,12 +6,12 @@
     <artifactId>murmur</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>murmur</name>
-    <description>SpringBoot-bbs</description>
+    <description>AI 树洞</description>
     <properties>
-        <java.version>1.8</java.version>
+        <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <spring-boot.version>2.7.15</spring-boot.version>
+        <spring-boot.version>3.2.5</spring-boot.version>
     </properties>
     <dependencies>
         <dependency>
@@ -37,13 +37,13 @@
         </dependency>
         <dependency>
             <groupId>com.baomidou</groupId>
-            <artifactId>mybatis-plus-boot-starter</artifactId>
-            <version>3.4.2</version>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+            <version>3.5.7</version>
         </dependency>
         <dependency>
             <groupId>com.github.pagehelper</groupId>
             <artifactId>pagehelper-spring-boot-starter</artifactId>
-            <version>1.4.2</version>
+            <version>1.4.7</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -51,23 +51,22 @@
         </dependency>
         <dependency>
             <groupId>cn.dev33</groupId>
-            <artifactId>sa-token-spring-boot-starter</artifactId>
-            <version>1.37.0</version>
+            <artifactId>sa-token-spring-boot3-starter</artifactId>
+            <version>1.39.0</version>
         </dependency>
 
         <!-- Sa-Token 整合 Redis（使用 jackson 序列化） -->
         <dependency>
             <groupId>cn.dev33</groupId>
             <artifactId>sa-token-redis-jackson</artifactId>
-            <version>1.37.0</version>
+            <version>1.39.0</version>
         </dependency>
         <!-- Redis 客户端 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis</artifactId>
         </dependency>
-        <!-- 🚀 只引 spring-security-crypto 这一个包 -->
-        <!-- 不会自动配置整个 Spring Security，不影响现有代码 -->
+        <!-- 只引 spring-security-crypto 这一个包 -->
         <!-- 提供 BCryptPasswordEncoder 用于密码加密 -->
         <dependency>
             <groupId>org.springframework.security</groupId>
@@ -95,22 +94,11 @@
     <build>
         <plugins>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
-                <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
-                    <encoding>UTF-8</encoding>
-                </configuration>
-            </plugin>
-            <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>${spring-boot.version}</version>
                 <configuration>
                     <mainClass>com.murmur.SpringBootBbsApplication</mainClass>
-<!--                    <skip>true</skip>-->
                 </configuration>
                 <executions>
                     <execution>
