@@ -66,9 +66,9 @@ public class MailServiceImpl implements MailService {
                 + "验证码 5 分钟内有效，请勿泄露给他人。\n\n"
                 + "如果这不是您本人操作，请忽略这封邮件。\n\n"
                 + "——\n"
-                + "Murmur · 聆听\n"
+                + "Murmur · 树洞\n"
                 + "让每一句话都被温柔接住\n"
-                + "https://example.com";
+                + "https://murmur.local";
     }
 
 
@@ -104,9 +104,9 @@ public class MailServiceImpl implements MailService {
                 + "2. 修改登录密码\n"
                 + "3. 如无法登录，请联系客服\n\n"
                 + "——\n"
-                + "Murmur · 聆听\n"
+                + "Murmur · 树洞\n"
                 + "让每一句话都被温柔接住\n"
-                + "https://example.com";
+                + "https://murmur.local";
     }
 
     /**

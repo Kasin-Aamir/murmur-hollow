@@ -11,9 +11,9 @@ import org.springframework.web.client.RestTemplate;
 import java.util.*;
 
 /**
- * LangChain RAG 服务客户端
+ * RAG 服务客户端
  * <p>
- * 调用 langchain-bbs Python 服务，获取 RAG 增强的上下文。
+ * 调用外部 RAG 服务，获取增强的上下文。
  * 失败时降级为空字符串，不影响主聊天流程。
  */
 @Slf4j

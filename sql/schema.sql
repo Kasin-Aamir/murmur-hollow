@@ -9,24 +9,6 @@
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
-DROP TABLE IF EXISTS `bot_memory`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `bot_memory` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键自增',
-  `user_id` bigint NOT NULL COMMENT '用户QQ号',
-  `mem_type` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '记忆类型: event/fact_user/promise/self_flag',
-  `content` text COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '记忆内容',
-  `tags` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '标签,英文逗号分隔(如: 熬夜,代码)',
-  `importance` tinyint NOT NULL DEFAULT '3' COMMENT '重要程度 1-5',
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `archived` tinyint NOT NULL DEFAULT '0' COMMENT '归档标记: 0=正常 1=已归档(压缩清理用,不物理删除)',
-  PRIMARY KEY (`id`),
-  KEY `idx_user_archived_importance` (`user_id`,`archived`,`importance`),
-  KEY `idx_user_tags` (`user_id`,`tags`),
-  KEY `idx_created_at` (`created_at`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='AI长期记忆表';
-/*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `egg_words`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
@@ -158,7 +140,7 @@ CREATE TABLE `userinfo` (
   `id` int NOT NULL AUTO_INCREMENT,
   `fatiecount` int NOT NULL,
   `huitiecount` int NOT NULL,
-  `bbsbirthdate` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
+  `birthday` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
   `userid` int NOT NULL,
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=DYNAMIC;

@@ -82,7 +82,7 @@ public class RagController {
     @GetMapping("/status")
     public Map<String, Object> status() {
         Map<String, Object> result = new HashMap<>();
-        result.put("service", "langchain-bbs");
+        result.put("service", "rag");
         result.put("status", "running");
         return result;
     }

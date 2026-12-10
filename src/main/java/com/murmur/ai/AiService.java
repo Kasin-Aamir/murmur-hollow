@@ -13,7 +13,7 @@ import org.springframework.web.client.RestTemplate;
 import java.util.*;
 
 /**
- * 智谱 AI 调用服务
+ * AI 调用服务
  *
  * 三个对外方法：
  * - chat(...)              用户发消息 → 带记忆调用 → 拿回复
@@ -243,7 +243,7 @@ public class AiService {
                 }
             }
         } catch (Exception e) {
-            log.error("调用智谱AI失败: {}", e.getClass().getSimpleName());
+            log.error("调用AI失败: {}", e.getClass().getSimpleName());
         }
         return errorFallback;
     }

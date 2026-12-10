@@ -38,7 +38,7 @@ public class Userinfo implements Serializable {
     /**
      * 
      */
-    private String bbsbirthdate;
+    private String birthday;
 
     /**
      * 

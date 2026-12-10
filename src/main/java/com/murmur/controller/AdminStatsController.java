@@ -5,6 +5,7 @@ import com.murmur.service.AdminStatsService;
 import com.murmur.util.Result;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -17,21 +18,17 @@ import java.util.Map;
 @RestController
 public class AdminStatsController {
 
-    // 管理员 ID（只有这个用户能看）
-    private static final long ADMIN_ID = 1L;
+    @Value("${admin.user-id:1}")
+    private long adminId;
 
     @Autowired
     private AdminStatsService adminStatsService;
 
-    /**
-     * 🚀 全站统计
-     */
     @RequestMapping("/admin/stats")
     public Result stats() {
         Long userId = StpUtil.getLoginIdAsLong();
 
-        // 🚀 权限检查：只允许 admin 看
-        if (userId == null || userId != ADMIN_ID) {
+        if (userId == null || userId != adminId) {
             return Result.error("无权访问");
         }
 

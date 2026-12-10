@@ -8,12 +8,12 @@
             <id property="id" column="id" jdbcType="INTEGER"/>
             <result property="fatiecount" column="fatiecount" jdbcType="INTEGER"/>
             <result property="huitiecount" column="huitiecount" jdbcType="INTEGER"/>
-            <result property="bbsbirthdate" column="bbsbirthdate" jdbcType="VARCHAR"/>
+            <result property="birthday" column="birthday" jdbcType="VARCHAR"/>
             <result property="userid" column="userid" jdbcType="INTEGER"/>
     </resultMap>
 
     <sql id="Base_Column_List">
         id,fatiecount,huitiecount,
-        bbsbirthdate,userid
+        birthday,userid
     </sql>
 </mapper>
