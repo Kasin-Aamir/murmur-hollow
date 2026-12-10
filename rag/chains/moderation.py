@@ -24,12 +24,10 @@ MODERATION_PROMPT = ChatPromptTemplate.from_messages([
     ("human", "{content}"),
 ])
 
-
 def build_moderation_chain():
     """构建审核链"""
     llm = get_llm()
     return MODERATION_PROMPT | llm | StrOutputParser()
-
 
 def moderate(content: str) -> dict:
     """
@@ -47,6 +45,5 @@ def moderate(content: str) -> dict:
     try:
         result = json.loads(raw.strip())
     except json.JSONDecodeError:
-        # LLM 输出不是合法 JSON，保守起见拦截
         return {"pass": False, "reason": "审核结果解析失败", "category": "unknown"}
     return result

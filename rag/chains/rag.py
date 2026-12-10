@@ -10,9 +10,7 @@ from langchain_core.output_parsers import StrOutputParser
 from models import get_llm, get_embeddings
 from config import settings
 
-# ── 向量库 ──
 _vectorstore: Chroma | None = None
-
 
 def get_vectorstore() -> Chroma:
     """获取（或创建）向量库，持久化到本地"""
@@ -24,7 +22,6 @@ def get_vectorstore() -> Chroma:
             persist_directory=settings.CHROMA_PERSIST_DIR,
         )
     return _vectorstore
-
 
 def ingest_documents(docs: list[dict]) -> int:
     """
@@ -53,14 +50,11 @@ def ingest_documents(docs: list[dict]) -> int:
     count = vectorstore.add_texts(texts, metadatas)
     return count
 
-
 def ingest_text(text: str, metadata: dict | None = None) -> int:
     """入库单条文本"""
     vectorstore = get_vectorstore()
     return vectorstore.add_texts([text], [metadata or {}])
 
-
-# ── RAG Prompt ──
 RAG_PROMPT = ChatPromptTemplate.from_messages([
     (
         "system",
@@ -92,7 +86,6 @@ RAG_PROMPT = ChatPromptTemplate.from_messages([
     ("human", "{question}"),
 ])
 
-
 def build_rag_chain():
     """
     构建 RAG 链：
@@ -120,7 +113,6 @@ def build_rag_chain():
         | StrOutputParser()
     )
     return rag_chain
-
 
 async def rag_query(question: str) -> dict:
     """

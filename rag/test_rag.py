@@ -1,23 +1,20 @@
 """
-本地验证脚本：测试 LangChain RAG 链是否跑通
+本地验证脚本：验证 LangChain RAG 链路可用性
 用法：python test_rag.py
 """
 import sys
 import os
 import asyncio
 
-# 确保能 import 项目模块
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from chains.rag import ingest_documents, rag_query
-
 
 def main():
     print("=" * 50)
     print("Murmur RAG 本地验证")
     print("=" * 50)
 
-    # 1. 入库心理健康知识文档
     print("\n[1] 入库心理健康知识文档...")
     knowledge_docs = [
         {
@@ -109,10 +106,8 @@ def main():
     count = ingest_documents(knowledge_docs)
     print(f"    入库 {count} 篇知识文档")
 
-    # 2. RAG 查询测试：对比"倾诉"和"求建议"
     print("\n[2] RAG 查询测试（对比：倾诉 vs 求建议）...")
 
-    # 倾诉类：只共情，不引用知识
     venting = [
         "今天真的好累啊",
         "好烦，什么都不想做",
@@ -124,7 +119,6 @@ def main():
         result = asyncio.run(rag_query(q))
         print(f"    答: {result['answer'][:300]}")
 
-    # 求建议类：引用知识，给有依据的建议
     seeking = [
         "最近工作压力好大，天天加班，不知道怎么办",
         "晚上老是睡不着，有什么方法能改善吗",
@@ -140,7 +134,6 @@ def main():
             for s in result["sources"][:2]:
                 print(f"      - [{s['category']}] {s['title']}")
 
-    # 3. 内容审核测试
     print("\n[3] 内容审核测试...")
     from chains.moderation import moderate
 
@@ -156,7 +149,6 @@ def main():
     print("\n" + "=" * 50)
     print("验证完成！")
     print("=" * 50)
-
 
 if __name__ == "__main__":
     main()
