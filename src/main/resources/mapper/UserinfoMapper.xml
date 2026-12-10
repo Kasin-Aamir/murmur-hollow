@@ -6,14 +6,11 @@
 
     <resultMap id="BaseResultMap" type="com.murmur.entity.Userinfo">
             <id property="id" column="id" jdbcType="INTEGER"/>
-            <result property="fatiecount" column="fatiecount" jdbcType="INTEGER"/>
-            <result property="huitiecount" column="huitiecount" jdbcType="INTEGER"/>
             <result property="birthday" column="birthday" jdbcType="VARCHAR"/>
             <result property="userid" column="userid" jdbcType="INTEGER"/>
     </resultMap>
 
     <sql id="Base_Column_List">
-        id,fatiecount,huitiecount,
-        birthday,userid
+        id,birthday,userid
     </sql>
 </mapper>

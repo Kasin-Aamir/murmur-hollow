@@ -28,16 +28,6 @@ public class Userinfo implements Serializable {
     /**
      * 
      */
-    private Integer fatiecount;
-
-    /**
-     * 
-     */
-    private Integer huitiecount;
-
-    /**
-     * 
-     */
     private String birthday;
 
     /**

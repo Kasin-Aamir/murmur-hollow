@@ -38,18 +38,6 @@ CREATE TABLE `feedback` (
   KEY `idx_time` (`create_time`)
 ) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户反馈';
 /*!40101 SET character_set_client = @saved_cs_client */;
-DROP TABLE IF EXISTS `huitie`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `huitie` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `uname` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
-  `publishtime` datetime NOT NULL,
-  `content` varchar(1000) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
-  `tieziid` int NOT NULL,
-  PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3 ROW_FORMAT=DYNAMIC;
-/*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `invite_codes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
@@ -73,18 +61,6 @@ CREATE TABLE `message` (
   PRIMARY KEY (`id`),
   KEY `idx_from_to` (`from_user_id`,`to_user_id`,`create_time`)
 ) ENGINE=InnoDB AUTO_INCREMENT=175 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='聊天消息表';
-/*!40101 SET character_set_client = @saved_cs_client */;
-DROP TABLE IF EXISTS `tiezi`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `tiezi` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `title` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
-  `content` varchar(2000) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
-  `publishtime` datetime NOT NULL,
-  `userid` int NOT NULL,
-  PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=1016 DEFAULT CHARSET=utf8mb3 ROW_FORMAT=DYNAMIC;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `user_memories`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -122,8 +98,6 @@ DROP TABLE IF EXISTS `userinfo`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `userinfo` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `fatiecount` int NOT NULL,
-  `huitiecount` int NOT NULL,
   `birthday` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
   `userid` int NOT NULL,
   PRIMARY KEY (`id`) USING BTREE
@@ -155,4 +129,3 @@ CREATE TABLE `users` (
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
-
