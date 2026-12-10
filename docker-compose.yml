@@ -37,7 +37,7 @@ services:
 
   backend:
     build:
-      context: .
+      context: ./backend
       dockerfile: Dockerfile
     ports:
       - "8080:8080"
@@ -64,7 +64,7 @@ services:
 
   frontend:
     build:
-      context: ./murmur-web
+      context: ./frontend
       dockerfile: Dockerfile
     ports:
       - "80:80"
