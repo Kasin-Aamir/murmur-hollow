@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /$
+
+# 用户对话与心情属于隐私，禁止抓取接口与交互路径
+Disallow: /login
+Disallow: /register
+Disallow: /logout
+Disallow: /message
+Disallow: /chat
+Disallow: /user
+Disallow: /userInfo
+Disallow: /userList
+Disallow: /onlineUsers
+Disallow: /mood
+Disallow: /feedback
+Disallow: /stats
+Disallow: /admin
+Disallow: /auth
+Disallow: /rag
+Disallow: /test
+
+Sitemap: https://murmur.example.com/sitemap.xml
