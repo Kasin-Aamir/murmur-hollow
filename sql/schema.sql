@@ -38,22 +38,6 @@ CREATE TABLE `feedback` (
   KEY `idx_time` (`create_time`)
 ) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户反馈';
 /*!40101 SET character_set_client = @saved_cs_client */;
-DROP TABLE IF EXISTS `friend`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `friend` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键ID',
-  `from_user_id` bigint NOT NULL COMMENT '申请发起人ID',
-  `to_user_id` bigint NOT NULL COMMENT '申请接收人ID',
-  `apply_msg` varchar(200) DEFAULT NULL COMMENT '申请附言 （可空）',
-  `status` tinyint DEFAULT '0' COMMENT '状态：0=待处理，1=已同意，2=已拒绝',
-  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '申请时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间（同意/拒绝时自动刷新）',
-  PRIMARY KEY (`id`) COMMENT '主键索引',
-  UNIQUE KEY `uk_from_to` (`from_user_id`,`to_user_id`) COMMENT '唯一约束：防止同一个人对同一个人重复申请',
-  KEY `idx_to_status` (`to_user_id`,`status`) COMMENT '普通索引：加速"查我收到的待处理申请"'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='好友关系表：存申请记录和好友关系';
-/*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `huitie`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;

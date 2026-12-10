@@ -186,8 +186,8 @@ public class ChatHandler extends TextWebSocketHandler {
                 session.sendMessage(new TextMessage("对方不在线"));
             }
 
-            // 🚀 修复：用户发消息给真人，也重置主动问候计时
-            // 原因：用户正在跟好友聊天，AI 突然插一句"你还好吗"很怪
+            // 修复：用户发消息给真人，也重置主动问候计时
+            // 原因：用户正在跟其他人聊天，AI 突然插一句"你还好吗"很怪
 //            resetProactiveTimer(fromUser);
         }
     }

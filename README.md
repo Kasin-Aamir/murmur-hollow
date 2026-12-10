@@ -2,7 +2,7 @@
 
 AI 树洞 —— 一个温柔倾听的匿名倾诉社区。
 
-用户可以发帖倾诉、与 AI 角色「Ling」一对一聊天、管理每日心情记录，也可以和朋友互加好友。
+用户可以发帖倾诉、与 AI 角色「Ling」一对一聊天、管理每日心情记录。
 
 ## 架构
 
@@ -47,7 +47,6 @@ AI 树洞 —— 一个温柔倾听的匿名倾诉社区。
 - 匿名发帖 / 回帖
 - AI 树洞（Ling）：记忆、危机检测、主动问候、分条回复
 - 用户系统：邮箱验证码登录 / 密码登录
-- 好友系统：申请 / 同意 / 拒绝
 - 心情记录：每日心情打卡
 - 管理后台：全站统计
 - 反馈系统
@@ -160,9 +159,6 @@ python main.py          # 端口 8100
 | POST | `/auth/email/login` | 邮箱验证码登录 |
 | GET | `/message/history` | 聊天记录 |
 | GET | `/onlineUsers` | 在线用户 |
-| POST | `/friend/apply` | 好友申请 |
-| POST | `/friend/accept/{id}` | 同意好友 |
-| POST | `/friend/reject/{id}` | 拒绝好友 |
 | GET | `/mood/list` | 心情记录列表 |
 | POST | `/mood/save` | 保存心情 |
 | GET | `/stats/overview` | 个人统计 |
