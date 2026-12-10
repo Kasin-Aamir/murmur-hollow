@@ -1,0 +1,35 @@
+/* ============================================================
+   全局基础样式
+   ============================================================ */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body {
+  background: #fafbff;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "MiSans", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   聊天页专用：满屏不滚动
+   只有 .chat-wrapper 自己锁住
+   ============================================================ */
+
+.chat-wrapper {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.el-message {
+  top: 60px !important;
+}
