@@ -1,0 +1,25 @@
+# Environment
+.env
+
+# Vector database
+data/chroma/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Models (download separately)
+models/
+
+# OS
+.DS_Store
+Thumbs.db
