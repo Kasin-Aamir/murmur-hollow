@@ -50,12 +50,12 @@ public class StatsServiceImpl implements StatsService {
         result.put("days", days);
 
         // ============ 2. 心情记录数 ============
-        Integer  moodCount = moodMapper.selectCount(new LambdaQueryWrapper<UserMood>()
+        Long  moodCount = moodMapper.selectCount(new LambdaQueryWrapper<UserMood>()
                 .eq(UserMood::getUserId, userId));
         result.put("moodCount", moodCount == null ? 0 : moodCount);
 
         // ============ 3. 倾诉轮数（用户发给 AI 的消息条数） ============
-        Integer  chatCount = messageService.count(new LambdaQueryWrapper<Message>()
+        Long  chatCount = messageService.count(new LambdaQueryWrapper<Message>()
                 .eq(Message::getFromUserId, userId)
                 .eq(Message::getToUserId, -1L));
         result.put("chatCount", chatCount == null ? 0 : chatCount);
