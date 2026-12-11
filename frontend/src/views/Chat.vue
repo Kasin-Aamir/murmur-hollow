@@ -92,6 +92,7 @@
       </div>
     </div>
 
+         <!-- ============================================================
          右侧面板
          ============================================================ -->
     <div v-if="isMobilePanelOpen" class="panel-mask" @click="closeMobilePanel"></div>
@@ -475,7 +476,7 @@ const daysTogether = ref(1)
 async function loadDaysTogether() {
   try {
     const res = await axios.get('/stats/overview')
-    const d = (res.data && res.data.data) || {}
+    const d = res.data || res || {}
     if (d.days) {
       daysTogether.value = d.days
       return
