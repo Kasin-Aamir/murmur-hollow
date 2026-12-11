@@ -469,17 +469,30 @@ const loadEgg = async () => {
   }
 }
 
-const daysSince = computed(() => {
+const daysTogether = ref(1)
+
+// 统一以服务端为准（统计页同源），避免客户端时区/日期与服务端不一致
+async function loadDaysTogether() {
+  try {
+    const res = await axios.get('/stats/overview')
+    const d = (res.data && res.data.data) || {}
+    if (d.days) {
+      daysTogether.value = d.days
+      return
+    }
+  } catch (e) {
+    console.warn('拉取陪伴天数失败，回退本地计算', e)
+  }
   const u = JSON.parse(sessionStorage.getItem("user") || '{}')
   if (u.registerTime) {
     const t = new Date(String(u.registerTime).replace(' ', 'T')).getTime()
     if (!isNaN(t)) {
-      const diff = Date.now() - t
-      return Math.max(1, Math.floor(diff / (1000 * 60 * 60 * 24)) + 1)
+      daysTogether.value = Math.max(1, Math.floor((Date.now() - t) / (1000 * 60 * 60 * 24)) + 1)
     }
   }
-  return 1
-})
+}
+
+const daysSince = computed(() => daysTogether.value)
 
 const goStats = () => {
   router.push('/home/stats?from=chat')
@@ -493,6 +506,8 @@ onMounted(async () => {
   loadTodayMood()
 
   loadEgg()
+
+  loadDaysTogether()
 
 })
 
