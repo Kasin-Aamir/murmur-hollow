@@ -1,8 +1,13 @@
+<div align="center">
+
 # murmur
 
 ![Java 17](https://img.shields.io/badge/Java-17-orange?style=flat-square&logo=openjdk&logoColor=white) ![Spring Boot 3.2](https://img.shields.io/badge/Spring%20Boot-3.2-6DB33F?style=flat-square&logo=springboot&logoColor=white) ![Vue 3](https://img.shields.io/badge/Vue-3-42B883?style=flat-square&logo=vuedotjs&logoColor=white) ![MySQL 8](https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white) ![Redis 7](https://img.shields.io/badge/Redis-7-DC382D?style=flat-square&logo=redis&logoColor=white) ![RAG](https://img.shields.io/badge/RAG-LangChain%20%2B%20Chroma-2F6F6F?style=flat-square) ![LLM](https://img.shields.io/badge/LLM-OpenAI%20Compatible-412991?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?style=flat-square&logo=docker&logoColor=white) ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 ![Stars](https://img.shields.io/github/stars/Kasin-Aamir/murmur-hollow?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/Kasin-Aamir/murmur-hollow?style=flat-square)
+
+</div>
+
 
 一个**自托管**的 AI 树洞：匿名倾诉、AI 陪伴、心情记录。同一份人设与长期记忆，跟着用户走过每一次对话。
 
