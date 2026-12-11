@@ -74,6 +74,8 @@ public class UserMoodServiceImpl implements UserMoodService {
         if ("sad".equals(mood)) return true;
         if ("angry".equals(mood)) return true;
         if ("tired".equals(mood)) return true;
+        if ("wronged".equals(mood)) return true;
+        if ("anxious".equals(mood)) return true;
         return false;
     }
 }

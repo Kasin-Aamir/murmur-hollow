@@ -68,6 +68,8 @@ public class StatsServiceImpl implements StatsService {
         moodDist.put("sad", 0);
         moodDist.put("angry", 0);
         moodDist.put("tired", 0);
+        moodDist.put("wronged", 0);
+        moodDist.put("anxious", 0);
         for (UserMood m : recentMoods) {
             String key = m.getMood();
             if (moodDist.containsKey(key)) {
