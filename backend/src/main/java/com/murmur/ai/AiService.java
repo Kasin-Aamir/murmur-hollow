@@ -202,13 +202,28 @@ public class AiService {
                 if (!choices.isEmpty()) {
                     Map<String, Object> message = (Map<String, Object>) choices.get(0).get("message");
                     accumulateToken(responseBody);
-                    return (String) message.get("content");
+                    return cleanReply((String) message.get("content"));
                 }
             }
         } catch (Exception e) {
             log.error("调用AI失败: {}", e.getClass().getSimpleName());
         }
         return errorFallback;
+    }
+
+    /**
+     * 清理推理模型泄漏到正文里的思考标记（如  thinking...、孤立的 、<thinking> 等）。
+     * 只做标记剥离，不改动正常正文。
+     */
+    static String cleanReply(String s) {
+        if (s == null || s.isEmpty()) {
+            return s;
+        }
+        String t = s.replaceAll("(?is)<!--\\s*think[\\s\\S]*?-->", "");
+        t = t.replaceAll("(?is)<think[\\s\\S]*?</think\\s*>", "");
+        t = t.replaceAll("(?is)<thinking[\\s\\S]*?</thinking\\s*>", "");
+        t = t.replaceAll("(?i)</?think(ing)?[^>]*>", "");
+        return t.trim();
     }
 
     private void accumulateToken(Map<String, Object> responseBody) {
